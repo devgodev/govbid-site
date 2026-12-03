@@ -104,9 +104,10 @@ function renderSnapshotMenu() {
 function renderKpis() {
   const c = ctx;
   const fed = c.drone.filter((b) => b.level === "Federal").length;
+  const foreign = c.drone.filter((b) => b.level === "Foreign government").length;
   const tiles = [
     ["Listings reviewed", num.format(c.listings), "across all date-wise reports"],
-    ["Drone related", c.drone.length, `Federal ${fed} · State and local ${c.drone.length - fed}`],
+    ["Drone related", c.drone.length, `Federal ${fed} · State and local ${c.drone.length - fed - foreign}` + (foreign ? ` · Foreign ${foreign}` : "")],
     ["Closing within 14 days", c.closing14, "drone related bids, from the snapshot date"],
     ["Other non-drone bids", num.format(c.otherListings), `${c.other.length} unique bids after removing repeats`],
     ["Manned-aircraft parts buys", num.format(c.partsListings), `${num.format(c.partsUnique)} unique solicitations`],
@@ -176,9 +177,10 @@ function renderDrone() {
   bars($("catbars"), CATS.map((cat) => {
     const rows = c.drone.filter((b) => b.category === cat);
     const fed = rows.filter((b) => b.level === "Federal").length;
+    const foreign = rows.filter((b) => b.level === "Foreign government").length;
     return {
       label: cat, value: rows.length, color: catColor(cat), dim: !!state.cat && state.cat !== cat,
-      tip: `${cat}: ${rows.length} bids (${fed} federal, ${rows.length - fed} state or local). ${state.cat === cat ? "Click to show all" : "Click to filter"}`,
+      tip: `${cat}: ${rows.length} bids (${fed} federal, ${rows.length - fed - foreign} state or local${foreign ? `, ${foreign} foreign` : ""}). ${state.cat === cat ? "Click to show all" : "Click to filter"}`,
       onClick: () => { state.cat = state.cat === cat ? "" : cat; renderCategoryMenu(); renderDrone(); },
     };
   }));

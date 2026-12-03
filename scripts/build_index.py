@@ -34,8 +34,8 @@ def check(d, path):
         ids.add(b.get("id"))
         if b.get("category") not in CATS:
             fail(path, f"bid {b.get('id')}: unknown category {b.get('category')!r}")
-        if b.get("level") not in ("Federal", "State/local"):
-            fail(path, f"bid {b.get('id')}: level must be Federal or State/local")
+        if b.get("level") not in ("Federal", "State/local", "Foreign government"):
+            fail(path, f"bid {b.get('id')}: level must be Federal, State/local or Foreign government")
         if b.get("due") and not ISO.match(b["due"]):
             fail(path, f"bid {b.get('id')}: due must be YYYY-MM-DD or null")
         for k in ("notice_url", "bidmatch_url"):
