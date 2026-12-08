@@ -1,6 +1,15 @@
 {
  "snapshots": [
   {
+   "date": "2026-12-08",
+   "file": "archive/2026-12-08.json",
+   "listings": 1760,
+   "drone": 50,
+   "closing14": 16,
+   "other": 298,
+   "parts": 1404
+  },
+  {
    "date": "2026-12-03",
    "file": "archive/2026-12-03.json",
    "listings": 1677,
